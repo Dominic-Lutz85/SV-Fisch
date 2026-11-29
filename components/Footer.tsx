@@ -87,6 +87,18 @@ export default function Footer() {
               </Link>
             </li>
             {/*
+              Das Elfer-Turnier hing bis zum 29.11.2026 allein am Beitrag
+              "Elfer-Turnier-Ankuendigung". Als die Redaktion den alten Beitrag
+              loeschte, stand die Seite in keinem ausgelieferten HTML mehr, und
+              pruefe-verlinkung hat den Bau angehalten. Ein Beitrag ist kein
+              fester Verweis: Er ist dafuer da, irgendwann geloescht zu werden.
+            */}
+            <li>
+              <Link href="/elfer-turnier" className="text-text-leise hover:text-text">
+                Elfer-Turnier
+              </Link>
+            </li>
+            {/*
               WARUM DER KALENDER HIER STEHT UND NICHT NUR IM KOPFBEREICH:
               Der Verweis auf /kalender hing bis zum 22.09.2026 allein am
               Terminblock der Startseite, und der erscheint nur, wenn es

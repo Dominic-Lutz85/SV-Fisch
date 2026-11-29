@@ -51,7 +51,7 @@ const GEBAUT = join(process.cwd(), ".next", "server", "app");
  * nur steigen oder fallen sieht, ohne sie einmal gegen ein rohes grep zu
  * halten, merkt so etwas nie.
  */
-const OBERGRENZE = 39;
+const OBERGRENZE = 33;
 
 /*
  * Die Muster. Absichtlich mehr als eines: Genau daran ist die Pruefung am
