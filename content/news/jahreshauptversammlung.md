@@ -19,17 +19,11 @@ Hierzu sind alle Vereinsmitglieder herzlich eingeladen.
 **Tagesordnung:**
 
 1. Begrüßung durch den Vorstand
-
 2. Gedenken an die verstorbenen Vereinsmitglieder
-
 3. Jahresberichte des Vorstandes und Abteilungen
-
 4. Jahresbericht des Kassenwartes
-
 5. Bericht der Kassenprüfer
-
 6. Entlastung des Vorstandes
-
 7. Sonstiges und Aussprache
 
 Anträge zum Punkt Sonstiges sind bis zum **03.12.2026** schriftlich bei dem Vorstand einzureichen.
