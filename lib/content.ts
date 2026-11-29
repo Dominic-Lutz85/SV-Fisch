@@ -265,6 +265,47 @@ export function getGalerie(): GalerieAlbum[] {
   return alben;
 }
 
+/*
+ * Das Datum eines Beitrags als "JJJJ-MM-TT", egal wie es in der Datei steht.
+ *
+ * WARUM DAS NOETIG IST: Am 29.11.2026 legte die Redaktion den ersten
+ * Beitrag ueber /admin an, und der Bau brach mit "RangeError: Invalid time
+ * value" in der Sitemap ab. Das Datumsfeld hatte nur ein Anzeigeformat
+ * (DD.MM.YYYY), und Sveltia nimmt das Anzeigeformat als Speicherformat,
+ * solange kein eigenes "format" gesetzt ist. In der Datei stand
+ * "13.12.2026", und new Date() kann das nicht lesen.
+ *
+ * public/admin/config.yml speichert seitdem JJJJ-MM-TT. Diese Funktion
+ * faengt trotzdem beide Faelle ab, die noch vorkommen koennen:
+ *   - "13.12.2026" aus einer Datei, die vor der Korrektur gespeichert wurde
+ *   - ein Date-Objekt, denn YAML liest 2026-12-13 OHNE Anfuehrungszeichen
+ *     nicht als Text, sondern als Datum
+ * Alles andere bricht mit dem Dateinamen ab statt mit einer Meldung, die
+ * auf die Sitemap zeigt, obwohl der Fehler im Beitrag steckt.
+ */
+function beitragsdatum(wert: unknown, dateiname: string): string {
+  let iso: string | undefined;
+  if (wert instanceof Date && !Number.isNaN(wert.getTime())) {
+    iso = wert.toISOString().slice(0, 10);
+  } else if (typeof wert === "string") {
+    const text = wert.trim();
+    const deutsch = text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+    if (deutsch) {
+      const [, tag, monat, jahr] = deutsch;
+      iso = `${jahr}-${monat.padStart(2, "0")}-${tag.padStart(2, "0")}`;
+    } else if (/^\d{4}-\d{2}-\d{2}/.test(text)) {
+      iso = text.slice(0, 10);
+    }
+  }
+  if (!iso || Number.isNaN(new Date(iso).getTime())) {
+    throw new Error(
+      `content/news/${dateiname}: "${String(wert)}" ist kein lesbares Datum. ` +
+        `Erwartet wird zum Beispiel 2026-12-13 oder 13.12.2026.`
+    );
+  }
+  return iso;
+}
+
 export function getAllNews(): NewsArtikel[] {
   if (!fs.existsSync(NEWS_DIR)) return [];
 
@@ -292,6 +333,7 @@ export function getAllNews(): NewsArtikel[] {
     return {
       ...frontmatter,
       slug: frontmatter.slug || dateiname.replace(/\.md$/, ""),
+      date: beitragsdatum(frontmatter.date, dateiname),
       teaserbild: normalizeAssetPath(frontmatter.teaserbild),
       content,
     };

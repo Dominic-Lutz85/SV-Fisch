@@ -88,6 +88,11 @@ collections:
       - label: Datum
         name: date
         widget: datetime
+        # format ist das SPEICHERformat. Ohne es nimmt Sveltia date_format
+        # auch zum Speichern, und am 29.11.2026 stand dadurch "13.12.2026" in
+        # der Datei; der Bau brach in der Sitemap ab. Die Seite erwartet
+        # JJJJ-MM-TT, siehe beitragsdatum() in lib/content.ts.
+        format: 'YYYY-MM-DD'
         date_format: 'DD.MM.YYYY'
         time_format: false
         picker_utc: false
@@ -149,7 +154,7 @@ collections:
             fields:
               - { label: Kennung, name: id, widget: string, hint: 'Ein kurzes Wort ohne Leerzeichen, z. B. sommerfest-2026. Wird nicht angezeigt.' }
               - { label: Was, name: titel, widget: string }
-              - { label: Wann, name: datum, widget: datetime, date_format: 'DD.MM.YYYY', time_format: false, picker_utc: false }
+              - { label: Wann, name: datum, widget: datetime, format: 'YYYY-MM-DD[T]HH:mm:ss', date_format: 'DD.MM.YYYY', time_format: 'HH:mm', picker_utc: false }
               - { label: Wo, name: ort, widget: string }
               - label: Bereich
                 name: kategorie
@@ -170,7 +175,7 @@ collections:
             fields:
               - { label: Kennung, name: slug, widget: string, hint: 'Kurzes Wort ohne Leerzeichen, z. B. saison-2026-27. Steht später in der Adresse.' }
               - { label: Titel, name: titel, widget: string }
-              - { label: Datum, name: datum, widget: datetime, date_format: 'DD.MM.YYYY', time_format: false, picker_utc: false }
+              - { label: Datum, name: datum, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, picker_utc: false }
               - { label: Titelbild, name: cover, widget: image, media_folder: /public/gallery, public_folder: /gallery }
               - label: Fotos
                 name: bilder

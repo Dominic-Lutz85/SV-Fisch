@@ -1,6 +1,6 @@
 ---
 title: Jahreshauptversammlung
-date: 13.12.2026
+date: "2026-12-13"
 kategorie: Verein
 teaser: |-
   Die Jahreshauptversammlung des Sportverein Fisch 1964 e.V. findet am
